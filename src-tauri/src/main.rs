@@ -10,7 +10,17 @@ use std::sync::Mutex;
 fn main() {
     #[cfg(target_os = "linux")]
     {
-        std::env::set_var("WEBKIT_DISABLE_COMPOSITING_MODE", "1");
+        // WebKitGTK's DMABUF path can leave the window blank on Wayland/NVIDIA
+        // even with compositing disabled. Set these before GTK starts threads,
+        // while allowing explicit overrides for other graphics configurations.
+        for key in [
+            "WEBKIT_DISABLE_COMPOSITING_MODE",
+            "WEBKIT_DISABLE_DMABUF_RENDERER",
+        ] {
+            if std::env::var_os(key).is_none() {
+                std::env::set_var(key, "1");
+            }
+        }
     }
 
     tauri::Builder::default()

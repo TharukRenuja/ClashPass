@@ -131,7 +131,14 @@ cd ClashPass
 cargo tauri build
 ```
 
-On Wayland, if the window doesn't render:
+Linux builds default to disabling WebKitGTK compositing and its DMABUF renderer
+to avoid blank windows on affected Wayland/NVIDIA systems. Explicit environment
+settings take precedence. For an older installed build that opens a blank window:
 ```bash
-WEBKIT_DISABLE_COMPOSITING_MODE=1 GDK_BACKEND=wayland cargo tauri dev
+WEBKIT_DISABLE_DMABUF_RENDERER=1 clashpass
+```
+
+To try the accelerated rendering paths on a system where they work:
+```bash
+WEBKIT_DISABLE_COMPOSITING_MODE=0 WEBKIT_DISABLE_DMABUF_RENDERER=0 clashpass
 ```

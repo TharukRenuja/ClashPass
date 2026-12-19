@@ -11,6 +11,7 @@
     "windows": [
       {
         "title": "ClashPass: Password Conflict Resolver",
+        "backgroundColor": "#1a1a1a",
         "width": 1200,
         "height": 700,
         "minWidth": 600,
