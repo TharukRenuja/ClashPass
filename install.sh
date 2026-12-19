@@ -63,7 +63,7 @@ Comment=Password Conflict Resolver
 Exec=$EXEC_PATH
 Icon=$BIN
 Type=Application
-Categories=Utility;Security;PasswordManager;
+Categories=Utility;
 Terminal=false
 StartupNotify=true
 EOF

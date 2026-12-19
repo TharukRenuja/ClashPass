@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=ClashPass
+Comment=Password Conflict Resolver
+Exec="@EXEC@"
+Icon=clashpass
+Type=Application
+Categories=Utility;
+Terminal=false
+StartupNotify=true

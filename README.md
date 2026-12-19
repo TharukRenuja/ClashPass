@@ -98,7 +98,7 @@ Comment=Password Conflict Resolver
 Exec=/usr/local/bin/clashpass
 Icon=clashpass
 Type=Application
-Categories=Utility;Security;PasswordManager;
+Categories=Utility;
 Terminal=false
 StartupNotify=true
 EOF
